@@ -15,7 +15,7 @@
 body{margin:0;background:#F2F8FC}
 a{color:#0043A6}a:hover{color:#002F75}
 </style>
-<style>html{scroll-behavior:smooth}img{max-width:100%}</style>
+<style>html{scroll-behavior:smooth;scroll-padding-top:80px}img{max-width:100%}</style>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script type="application/ld+json">
 {
@@ -81,24 +81,61 @@ a{color:#0043A6}a:hover{color:#002F75}
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B2240; background: #F2F8FC; line-height: 1.55">
 
 <!-- Header -->
-<header style="background: #FFFFFF; border-bottom: 1px solid #DDE9F3">
-<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="display: flex; align-items: center; text-decoration: none">
-<img src="images/logo.png" alt="poolmate" style="height: 34px; width: auto; display: block">
-</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
-<a href="#services" style="color: #0B2240; text-decoration: none">Services</a>
-<a href="#reviews" style="color: #0B2240; text-decoration: none">Reviews</a>
-<a href="#pricing" style="color: #0B2240; text-decoration: none">Pricing</a>
-<a href="#commercial" style="color: #0B2240; text-decoration: none">Commercial</a>
-<a href="#area" style="color: #0B2240; text-decoration: none">Service area</a>
-<a href="#faq" style="color: #0B2240; text-decoration: none">FAQ</a>
-<a href="tel:0490842557" style="background: #FFC845; color: #0B2240; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-Call 0490 842 557</a>
+<style>
+.pm-header{position:sticky;top:0;z-index:1100;background:#FFFFFF;border-bottom:1px solid #DDE9F3}
+.pm-bar{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pm-logo img{height:34px;width:auto;display:block}
+.pm-nav{display:flex;align-items:center;gap:24px;font-size:15px;font-weight:500}
+.pm-nav a{color:#0B2240;text-decoration:none}
+.pm-nav a:hover{color:#0043A6}
+.pm-call{background:#FFC845;color:#0B2240!important;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pm-actions{display:none;align-items:center;gap:10px}
+.pm-menu-btn{width:44px;height:44px;border:1px solid #DDE9F3;border-radius:12px;background:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#0043A6;padding:0}
+.pm-menu-btn .pm-x{display:none}
+.pm-header.open .pm-menu-btn .pm-x{display:block}
+.pm-header.open .pm-menu-btn .pm-burger{display:none}
+@media (max-width:900px){
+ .pm-bar{padding:10px 16px}
+ .pm-logo img{height:28px}
+ .pm-nav{display:none}
+ .pm-actions{display:flex}
+ .pm-actions .pm-call{padding:10px 16px;font-size:15px}
+ .pm-header.open .pm-nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:100%;background:#FFFFFF;border-bottom:1px solid #DDE9F3;box-shadow:0 12px 24px rgba(11,34,64,.12);padding:8px 16px 16px;font-size:17px}
+ .pm-header.open .pm-nav a{padding:14px 4px;border-bottom:1px solid #EEF4F9}
+ .pm-header.open .pm-nav a:last-child{border-bottom:0}
+ .pm-nav .pm-call{display:none}
+}
+</style>
+<header class="pm-header" id="pm-header">
+<div class="pm-bar">
+<a href="#top" class="pm-logo" aria-label="Poolmate home"><img src="images/logo.png" alt="poolmate"></a>
+<nav class="pm-nav" id="pm-nav" aria-label="Main">
+<a href="#services">Services</a>
+<a href="#reviews">Reviews</a>
+<a href="#pricing">Pricing</a>
+<a href="#commercial">Commercial</a>
+<a href="#area">Service area</a>
+<a href="#faq">FAQ</a>
+<a href="tel:0490842557" class="pm-call"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call 0490 842 557</a>
 </nav>
+<div class="pm-actions">
+<a href="tel:0490842557" class="pm-call"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+<button type="button" class="pm-menu-btn" id="pm-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="pm-nav">
+<svg class="pm-burger" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+<svg class="pm-x" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+</div>
 </div>
 </header>
+<script>
+(function () {
+  var h = document.getElementById('pm-header'), b = document.getElementById('pm-menu-btn');
+  function set(open) { h.classList.toggle('open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  b.addEventListener('click', function () { set(!h.classList.contains('open')); });
+  document.querySelectorAll('#pm-nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
+</script>
 
 <!-- Hero -->
 <section id="top" style="background: #0043A6; color: #FFFFFF; padding: 64px 0 88px">
